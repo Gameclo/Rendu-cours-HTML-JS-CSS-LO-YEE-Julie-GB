@@ -1,0 +1,283 @@
+* {
+    margin: auto;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Mode jour */
+:root {
+    --box--color : rgba(61, 160, 178, 0.43);
+    --element--color: rgb(106, 167, 232);
+    --front--color : #211010;
+    --anim--bouton : rgb(240, 219, 65) ;
+    --style_text_1 : "Bungee" ;
+    --style_text_2 : "Montserrat" ;
+    --fond : rgb(83, 110, 173) ;
+    --menu : rgb(106, 167, 232);
+    --banderol : url("images/banderol.jpg") ;
+}
+
+/* Mode nuit */
+.nuit {
+     --box--color : rgba(150, 27, 27, 0.43);
+    --element--color: rgb(54, 33, 33);
+    --front--color : #fdfdfd;
+    --anim--bouton : rgb(71, 16, 41) ;
+    --style_text_1 : "Bungee" ;
+    --style_text_2 : "Montserrat" ;
+    --fond : rgb(14, 1, 4);
+    --menu : rgb(54, 33, 33);
+    --banderol : url("images/banderol2.jpg") ;
+}
+
+html {
+    font-size: 62.5%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    overflow-x: hidden;
+}
+
+
+.icon {
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+
+    background: var(--element--color);
+    color: var(--front--color);
+
+    transition: 0.3s ease;
+}
+
+/* Quand on passe la souris */
+.icon:hover {
+    color: var(--anim--bouton);
+    background: #ffffff22;
+    box-shadow: 0 0 10px var(--anim--bouton),
+                0 0 20px var(--anim--bouton);
+
+    transform: translateY(-5px);
+}
+
+/* Quand on clique */
+.icon:active {
+    transform: scale(0.9);
+    background: var(--anim--bouton);
+}
+
+/* acceuil */
+
+body{
+    background: var(--fond);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-attachment: fixed;
+    margin: 0;
+    min-height: 100vh;
+
+
+}
+
+/* Bouton Jour/Nuit dans le coin gauche */
+.light {
+    bottom: 30%;
+}
+
+.light button {
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+
+    background: var(--element--color);
+    color: var(--front--color);
+    font-family: var(--style_text_1);
+
+    transition: 0.3s ease;
+}
+
+.light button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 15px var(--anim--bouton);
+}
+
+/*partie burger menu*/
+
+#burger {
+    color: var(--front--color);
+    font-size: 40px;
+    cursor: pointer;
+    border: none;
+    background: none;
+
+    position: absolute;
+    left: 20px;
+    top: 0%;
+
+}
+
+
+
+#menu {
+    position: fixed;
+    top: 0;
+    left: -250px;
+
+    width: 200px;
+    height: 100%;
+
+    background: var(--menu);
+    padding: 25px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+
+
+    transition: left 0.5s ease;
+}
+
+#menu a {
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+
+    background: var(--element--color);
+    color: var(--front--color);
+    font-size: 1rem;
+    text-decoration: none;
+    font-family: var(--style_text_1);
+
+    transition: 0.3s ease;
+}
+
+#menu.open {
+    left: 0;
+}
+
+#burger_close {
+    font-size: 25px;
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: var(--front--color);
+    align-self: flex-end;
+}
+
+
+/*page 2*/
+
+
+.titre {
+    display: flex;
+    justify-content: center;
+}
+
+.titre h1 {
+    font-family: var(--style_text_1);
+    color: var(--front--color);
+    width: 50%;
+    text-align: center;
+    padding: 10px;
+    margin: 0;
+
+}
+
+.conteneur {
+    margin-top: 50px; 
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 50px;
+
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+.carte {
+    width: 100%;
+    height: 250px;
+
+    overflow: hidden;
+    border-radius: 15px;
+
+    background-color: var(--element--color);
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+
+    transition: height 0.5s ease, box-shadow 0.5s ease;
+}
+
+.carte:hover {
+    height: 400px;
+}
+
+.img {
+    width: 100%;
+    height: 250px;
+
+    object-fit: cover;
+    display: block;
+}
+
+.text_carte h2 {
+    font-family: var(--style_text_1);
+    color: var(--front--color);
+    font-size: 20px;
+
+    text-align: center;
+}
+
+.text_carte p{
+    font-family: var(--style_text_2);
+    color: var(--front--color);
+    font-size: 20px;
+
+    text-align: center;
+}
+
+/*page 3*/
+
+.bandrol {
+    background-image: var(--banderol);
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+
+    display: flex;
+    gap: 15px;
+    padding: 12px 20px;
+
+    width: 100%;
+    height: 250px;
+}
+
+.bandrol h1 {
+    font-family: var(--style_text_1);
+    color: var(--front--color);
+    background-color: var(--element--color);
+
+    width: 160px;
+    height: 30px;
+    border-radius: 50%;
+}
+
+.video {
+   display: flex;
+   justify-content: center;
+   width: 100%;
+   margin-top: 280px;
+   
+
+.video iframe {
+    width: 560px;
+    height: 315px;
+}
